@@ -1,10 +1,10 @@
 # Handwriting AI docs and client
 
-Create handwritten notes, letters, and page images with [Handwriting AI](https://handwriting-ai.com).
+Create handwritten notes, letters, and page images with [Handwriting AI](https://handwriting-ai.com/en).
 
 This repository contains the public API documentation and the `handwriting-ai` Node.js client.
 
-- [Website](https://handwriting-ai.com)
+- [Website](https://handwriting-ai.com/en)
 - [API documentation](https://docs.handwriting-ai.com)
 - [Request API access](https://handwriting-ai.com/api-access)
 
