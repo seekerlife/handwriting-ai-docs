@@ -1,10 +1,10 @@
 {
   "name": "handwriting-ai",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official client for the Handwriting AI text-to-handwriting API.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://handwriting-ai.com",
+  "homepage": "https://handwriting-ai.com/en",
   "bugs": {
     "email": "support@handwriting-ai.com"
   },
