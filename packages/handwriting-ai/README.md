@@ -1,6 +1,6 @@
 # handwriting-ai
 
-Official client for the [Handwriting AI](https://handwriting-ai.com) text-to-handwriting API.
+Official client for the [Handwriting AI](https://handwriting-ai.com/en) text-to-handwriting API.
 
 One request creates a handwritten JPEG, PNG, or PDF. The response returns a short-lived download link for each file. The guide is at [docs.handwriting-ai.com](https://docs.handwriting-ai.com). Request a key at [handwriting-ai.com/api-access](https://handwriting-ai.com/api-access).
 
