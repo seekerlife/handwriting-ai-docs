@@ -22,5 +22,5 @@
 
 ## Product
 
-- [Handwriting AI](https://handwriting-ai.com)
+- [Handwriting AI](https://handwriting-ai.com/en)
 - [Request API access](https://handwriting-ai.com/api-access)
