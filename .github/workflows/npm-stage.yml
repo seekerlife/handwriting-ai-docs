@@ -1,0 +1,45 @@
+name: Stage handwriting-ai 0.1.1
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && github.repository == 'seekerlife/handwriting-ai-docs'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/handwriting-ai
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and test the client
+        run: |
+          npm install --global npm@11 --ignore-scripts
+          npm install --ignore-scripts --no-save --no-package-lock typescript@5.9.3 @types/node@24.19.2
+          npm run build
+          node --test test/client.test.mjs
+      - name: Verify release contents
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs'
+          import { createHash } from 'node:crypto'
+          import assert from 'node:assert/strict'
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+          assert.equal(pkg.name, 'handwriting-ai')
+          assert.equal(pkg.version, '0.1.1')
+          assert.equal(pkg.homepage, 'https://handwriting-ai.com/en')
+          assert.ok(fs.readFileSync('README.md', 'utf8').includes('(' + pkg.homepage + ')'))
+          const hash = createHash('sha256')
+          for (const f of fs.readdirSync('dist').sort()) hash.update(f).update(fs.readFileSync('dist/' + f))
+          assert.equal(hash.digest('hex'), '711353f6746b6ce306229045c3196681dc1f5e8ff9aac24320cf0a164a2b4d1a')
+          NODE
+          npm pkg set repository.type=git repository.url=git+https://github.com/seekerlife/handwriting-ai-docs.git repository.directory=packages/handwriting-ai
+          npm pack --dry-run
+      - name: Stage for maintainer approval
+        run: npm stage publish --access public --tag latest
