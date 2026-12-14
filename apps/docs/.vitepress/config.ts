@@ -18,7 +18,7 @@ export default defineConfig({
     nav: [
       { text: "Guide", link: "/quickstart" },
       { text: "Reference", link: "/reference" },
-      { text: "handwriting-ai.com", link: "https://handwriting-ai.com" },
+      { text: "handwriting-ai.com", link: "https://handwriting-ai.com/en" },
     ],
     sidebar: [
       {
